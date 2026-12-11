@@ -10,7 +10,21 @@ const crypto = require('crypto');
 const { isTrustedDomain, extractRootDomain } = require('./heuristics');
 const modelManager = require('./model_manager');
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groqClientOptions = () => ({ apiKey: process.env.GROQ_API_KEY });
+
+let groq = null;
+
+/**
+ * Lazily construct the Groq client so a missing GROQ_API_KEY does not crash
+ * the process at import time - the caller falls back to heuristic analysis.
+ */
+function getGroqClient() {
+  if (groq) return groq;
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) return null;
+  groq = new Groq(groqClientOptions());
+  return groq;
+}
 
 // ═══════════════════════════════════════════════════════════════
 //  CACHE
@@ -116,6 +130,11 @@ async function analyzeWithAI(data, clientIp = 'unknown') {
 // ═══════════════════════════════════════════════════════════════
 
 async function queryGroq(data) {
+  const client = getGroqClient();
+  if (!client) {
+    throw new Error('GROQ_API_KEY is not configured');
+  }
+
   const prompt = buildAdvancedPrompt(data);
   const systemPrompt = buildSystemPrompt(data);
 
