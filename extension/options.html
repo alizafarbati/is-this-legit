@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is This Legit? — Options</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f14;
+      --panel: #121821;
+      --border: #23303f;
+      --text: #e6edf6;
+      --dim: #8b9bb0;
+      --accent: #00e5a0;
+      --danger: #ff5d5d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    p.lede { margin: 0 0 24px; color: var(--dim); }
+    label { display: block; margin: 18px 0 6px; font-weight: 600; }
+    .hint { margin: 4px 0 0; color: var(--dim); font-size: 12px; }
+    input[type="url"], input[type="password"], input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      background: #0d131b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font: inherit;
+    }
+    input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+    .row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+    .actions { display: flex; align-items: center; gap: 12px; margin-top: 26px; }
+    button {
+      padding: 9px 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #04120c;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 500;
+    }
+    #status { color: var(--accent); font-size: 13px; min-height: 18px; }
+    #status.error { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Is This Legit? — Options</h1>
+    <p class="lede">Point the extension at your backend and tune when it raises a warning.</p>
+
+    <form id="options-form">
+      <label for="backendUrl">Backend URL</label>
+      <input id="backendUrl" name="backendUrl" type="url" placeholder="http://localhost:3001" required>
+      <p class="hint">Base URL of the analysis API. Defaults to http://localhost:3001.</p>
+
+      <label for="apiKey">API key (optional)</label>
+      <input id="apiKey" name="apiKey" type="password" autocomplete="off" placeholder="ITL_API_KEY">
+      <p class="hint">Sent as the <code>X-ITL-Key</code> header. Leave empty when the backend runs without authentication.</p>
+
+      <label for="severityThreshold">Warning threshold (0–100)</label>
+      <input id="severityThreshold" name="severityThreshold" type="number" min="0" max="100" step="1">
+      <p class="hint">Scores below this value are flagged as suspicious. Defaults to 40.</p>
+
+      <div class="row">
+        <input id="autoScan" name="autoScan" type="checkbox">
+        <label for="autoScan" style="margin: 0;">Scan pages automatically</label>
+      </div>
+
+      <div class="row">
+        <input id="showNotifications" name="showNotifications" type="checkbox">
+        <label for="showNotifications" style="margin: 0;">Show desktop notifications for warnings</label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Save settings</button>
+        <button type="button" class="secondary" id="reset">Reset to defaults</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>
